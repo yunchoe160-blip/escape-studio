@@ -1,21 +1,9 @@
-탈출스튜디오 배포 파일
+탈출스튜디오 리뉴얼 배포본
 
-구성
-- index.html : 스튜디오 홈페이지
-- 실물 크기.html
-- 잔상 탈출맵.html
-- 보이는 대로.html
+구성: index.html(홈페이지), detail.html(게임 상세), assets/style.css(반응형 디자인), assets/app.js(검색/상세/진행 상태), 기존 게임 HTML 3개(원본 보존).
 
-GitHub Pages 공개 방법
-1. GitHub에서 새 Repository를 만듭니다. 예: escape-studio
-2. Public으로 설정합니다.
-3. 이 ZIP의 압축을 풀고 파일 4개를 저장소 최상위(root)에 업로드합니다.
-4. 저장소 Settings > Pages로 이동합니다.
-5. Build and deployment에서 Deploy from a branch를 선택합니다.
-6. Branch: main / Folder: /(root)를 선택하고 Save를 누릅니다.
-7. 잠시 기다린 뒤 Pages에 표시되는 주소를 엽니다.
+배포: ZIP 압축을 풀고 escape-studio 폴더 안의 모든 파일과 assets 폴더를 GitHub 저장소 최상위(root)에 업로드하세요. Settings > Pages에서 main / root 배포를 선택합니다.
 
-주의
-- index.html과 게임 HTML 3개는 같은 폴더(저장소 최상위)에 있어야 합니다.
-- 게임 내부의 Three.js 등 외부 CDN 리소스를 불러오므로 인터넷 연결이 필요합니다.
-- GitHub 계정 비밀번호, 인증번호, 복구 코드를 다른 사람에게 공유하지 마세요.
+기존 게임 HTML 3개는 수정 없이 보존했습니다. 각 게임의 기존 저장 키(lifesize-1, afterimage-1, as-it-looks-1)를 홈페이지에서 읽어 진행 상태를 표시합니다. 게임 실행과 저장 기능은 원본 게임을 그대로 사용합니다.
+
+검색은 게임 이름/장르/설명 검색입니다. 인기 순위는 실제 플레이 통계 서버가 없으므로 임의로 표시하지 않았습니다. 확인된 출시 공지가 없어 신작 소식은 스튜디오 소개 및 플레이 가이드 형태로 구성했습니다. 저장 데이터는 해당 기기의 브라우저에만 남습니다.
