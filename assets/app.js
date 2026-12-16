@@ -8,8 +8,8 @@ const GAMES = [
     desc: '거리와 크기의 착각을 이용해 전시실의 수수께끼를 풀어보세요.',
     tone: 'one',
     key: 'lifesize-1',
-    detail: '모형을 멀리 놓으면 현실의 크기로 바뀌는 착시를 이용해 밤의 전시실을 탐험하는 퍼즐입니다.',
-    how: '물체를 집어 위치를 바꾸고 원근감과 크기의 차이를 관찰하세요.'
+    detail: '모형을 멀리 놓으면 현실의 크기로 바뀌는 착시 퍼즐입니다.',
+    how: '물체를 집어 위치를 바꾸고 원근감을 관찰하세요.'
   },
   {
     id: 'afterimage',
@@ -19,8 +19,8 @@ const GAMES = [
     desc: '눈에 남은 잔상과 공간의 변화를 이용해 탈출하세요.',
     tone: 'two',
     key: 'afterimage-1',
-    detail: '붉은 빛과 잔상을 이용해 보이지 않던 길을 찾아가는 공포 탈출 게임입니다.',
-    how: '빛과 잔상을 관찰하고 공간의 변화를 이용하세요.'
+    detail: '붉은 빛과 잔상을 이용해 보이지 않던 길을 찾는 공포 게임입니다.',
+    how: '빛과 잔상을 관찰하세요.'
   },
   {
     id: 'as-it-looks',
@@ -30,8 +30,8 @@ const GAMES = [
     desc: '눈앞에 보이는 크기와 실제 크기 사이의 틈을 발견하세요.',
     tone: 'three',
     key: 'as-it-looks-1',
-    detail: '시점과 원근을 바꾸며 공간의 규칙을 찾는 퍼즐 게임입니다.',
-    how: '주변을 살펴보고 물체의 위치와 시점을 바꿔 보세요.'
+    detail: '시점과 원근을 바꾸며 공간의 규칙을 찾는 퍼즐입니다.',
+    how: '물체의 위치와 시점을 바꿔 보세요.'
   },
   {
     id: 'war-escape',
@@ -41,8 +41,19 @@ const GAMES = [
     desc: '도시를 세우고 병력을 지휘해 승리를 쟁취하세요.',
     tone: 'four',
     key: 'war-escape-save',
-    detail: '도시와 자원을 관리하고 군대를 키우는 전쟁 전략 게임입니다.',
-    how: '도시를 발전시키고 병력을 생산해 전선을 넓혀 보세요.'
+    detail: '도시와 자원을 관리하고 군대를 키우는 전략 게임입니다.',
+    how: '도시를 발전시키고 병력을 생산하세요.'
+  },
+  {
+    id: 'hero-escape',
+    name: '최고용사의 탈출',
+    file: '최고용사의%20탈출.html',
+    kind: '3D · HORROR ESCAPE',
+    desc: '최고용사가 되어 위험한 공간에서 탈출하세요.',
+    tone: 'five',
+    key: 'hero-escape-save',
+    detail: '최고용사가 되어 단서를 찾고 탈출에 도전하세요.',
+    how: '주변을 살펴 단서를 찾고 게임 안내에 따라 진행하세요.'
   }
 ];
 
@@ -68,69 +79,11 @@ function saved(g) {
     Object.keys(s.best || {}).length);
 }
 
-function previewStyles() {
-  if (document.querySelector('#game-preview-styles')) return;
-
-  const style = document.createElement('style');
-  style.id = 'game-preview-styles';
-  style.textContent = `
-    .game-visual {
-      position: relative !important;
-      overflow: hidden !important;
-      isolation: isolate;
-    }
-    .game-visual::before,
-    .game-visual::after {
-      display: none !important;
-    }
-    .game-visual .number {
-      display: none !important;
-    }
-    .game-preview {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-      pointer-events: none;
-      background: #101722;
-      z-index: 0;
-      transform: scale(.85);
-      transform-origin: center;
-    }
-    .game-visual::after {
-      content: "";
-      display: block !important;
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        0deg,
-        rgba(5,8,14,.65),
-        transparent 65%
-      );
-      z-index: 1;
-      pointer-events: none;
-    }
-    .game-visual .card-label {
-      position: absolute;
-      z-index: 2;
-    }
-  `;
-  document.head.appendChild(style);
-}
-
 function card(g) {
   return `
     <a class="game-card" href="detail.html?game=${g.id}">
       <div class="game-visual ${g.tone}">
-        <iframe
-          class="game-preview"
-          src="${g.file}"
-          loading="lazy"
-          title="${g.name} 미리보기"
-          tabindex="-1"
-          aria-hidden="true">
-        </iframe>
+        <span class="number">${String(GAMES.indexOf(g) + 1).padStart(2, '0')}</span>
         <span class="card-label">${g.kind}</span>
       </div>
       <div class="card-info">
@@ -157,16 +110,15 @@ function renderHome() {
     const q = search ? search.value.trim().toLowerCase() : '';
     const counts = read('escape-studio-launches');
 
-    let items = GAMES.filter(g =>
-      (filter !== 'saved' || saved(g)) &&
-      (`${g.name} ${g.kind} ${g.desc}`)
-        .toLowerCase().includes(q)
-    );
+    let items = GAMES.filter(g => {
+      const matches = `${g.name} ${g.kind} ${g.desc}`.toLowerCase().includes(q);
+      if (filter === 'saved') return saved(g) && matches;
+      if (filter === 'new') return g.id === 'hero-escape' && matches;
+      return matches;
+    });
 
     if (filter === 'popular') {
-      items.sort((a, b) =>
-        (counts[b.id] || 0) - (counts[a.id] || 0)
-      );
+      items.sort((a, b) => (counts[b.id] || 0) - (counts[a.id] || 0));
     }
 
     grid.innerHTML = items.length
@@ -185,15 +137,20 @@ function renderHome() {
     });
   });
 
-  const last = GAMES.find(saved);
   const box = document.querySelector('#resumeBox');
+  const last = GAMES.find(saved);
 
   if (box) {
     if (last) {
       box.hidden = false;
-      box.querySelector('[data-resume-title]').textContent = last.name;
-      box.querySelector('[data-resume-state]').textContent = progress(last);
-      box.querySelector('a').href = 'detail.html?game=' + last.id;
+      box.innerHTML = `
+        <div class="resume">
+          <div>
+            <h3>이어하기: ${last.name}</h3>
+            <p>${progress(last)}</p>
+          </div>
+          <a href="detail.html?game=${last.id}">계속하기 ↗</a>
+        </div>`;
     } else {
       box.hidden = true;
     }
@@ -225,12 +182,9 @@ function renderDetail() {
           </div>
         </div>
         <div class="detail-art">
-          <span class="number">
-            ${String(GAMES.indexOf(g) + 1).padStart(2, '0')}
-          </span>
+          <span class="number">${String(GAMES.indexOf(g) + 1).padStart(2, '0')}</span>
         </div>
       </div>
-
       <div class="detail-meta">
         <div class="meta-box">
           <span>MY PROGRESS</span>
@@ -245,7 +199,6 @@ function renderDetail() {
           <strong>브라우저 게임</strong>
         </div>
       </div>
-
       <div class="detail-note">
         <b>플레이 팁</b><br>
         ${g.how}<br><br>
@@ -255,17 +208,13 @@ function renderDetail() {
   `;
 
   document.querySelector('#playNow').addEventListener('click', () => {
-    const c = read('escape-studio-launches');
-    c[g.id] = (c[g.id] || 0) + 1;
-    localStorage.setItem(
-      'escape-studio-launches',
-      JSON.stringify(c)
-    );
+    const counts = read('escape-studio-launches');
+    counts[g.id] = (counts[g.id] || 0) + 1;
+    localStorage.setItem('escape-studio-launches', JSON.stringify(counts));
   });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  previewStyles();
   renderHome();
   renderDetail();
 });
