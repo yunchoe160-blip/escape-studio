@@ -1,9 +1,12 @@
-탈출스튜디오 리뉴얼 배포본
+탈출스튜디오 리뉴얼 배포 파일
 
-구성: index.html(홈페이지), detail.html(게임 상세), assets/style.css(반응형 디자인), assets/app.js(검색/상세/진행 상태), 기존 게임 HTML 3개(원본 보존).
+GitHub 저장소 루트에 압축을 푼 파일과 폴더를 업로드하세요.
+기존 index.html, detail.html, assets 폴더를 교체하고, 아래 게임 HTML 4개를 루트에 둡니다.
 
-배포: ZIP 압축을 풀고 escape-studio 폴더 안의 모든 파일과 assets 폴더를 GitHub 저장소 최상위(root)에 업로드하세요. Settings > Pages에서 main / root 배포를 선택합니다.
+- 보이는 대로.html
+- 실물 크기.html
+- 잔상 탈출맵.html
+- 전쟁시대에서 탈출.html
 
-기존 게임 HTML 3개는 수정 없이 보존했습니다. 각 게임의 기존 저장 키(lifesize-1, afterimage-1, as-it-looks-1)를 홈페이지에서 읽어 진행 상태를 표시합니다. 게임 실행과 저장 기능은 원본 게임을 그대로 사용합니다.
-
-검색은 게임 이름/장르/설명 검색입니다. 인기 순위는 실제 플레이 통계 서버가 없으므로 임의로 표시하지 않았습니다. 확인된 출시 공지가 없어 신작 소식은 스튜디오 소개 및 플레이 가이드 형태로 구성했습니다. 저장 데이터는 해당 기기의 브라우저에만 남습니다.
+assets 폴더 안에는 app.js와 style.css가 있어야 합니다.
+GitHub Pages 배포 후 https://yunchoe160-blip.github.io/escape-studio/ 에서 확인하세요.
