@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -8,59 +9,92 @@
 </head>
 <body>
 
-<header class="header">
-  <a class="logo" href="index.html">ESCAPE<span> STUDIO</span></a>
-  <nav>
-    <a href="#games">게임</a>
-    <a href="#news">새 소식</a>
-    <a href="#about">소개</a>
-  </nav>
+<div class="topline"></div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html">ESCAPE STUDIO</a>
+    <nav class="navlinks">
+      <a href="#games">게임</a>
+      <a href="#news">새 소식</a>
+      <a href="#about">소개</a>
+    </nav>
+  </div>
 </header>
 
-<main>
+<main class="wrap">
+
 <section class="hero">
-  <p class="eyebrow">YOUR NEXT ESCAPE STARTS HERE</p>
-  <h1>탈출의 재미를<br><span>시작하세요.</span></h1>
-  <p>다양한 탈출 게임을 즐길 수 있는 공간</p>
-  <a class="main-button" href="#games">게임 시작하기 →</a>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">YOUR NEXT ESCAPE STARTS HERE</p>
+      <h1>탈출의 재미를<br><span>시작하세요.</span></h1>
+      <p>다양한 탈출 게임을 한곳에서 즐겨 보세요.</p>
+      <a class="main-button" href="#games">게임 시작하기 →</a>
+    </div>
+    <div class="hero-art">
+      <div class="illusion">
+        <div class="sq"></div>
+        <div class="sq"></div>
+        <div class="sq"></div>
+      </div>
+      <div class="hero-sticker">ESCAPE<br>YOUR WORLD</div>
+    </div>
+  </div>
 </section>
 
-<section id="games" class="section">
-  <div class="section-heading">
+<section id="games">
+  <div class="section-head">
     <p class="eyebrow">GAME LIBRARY</p>
     <h2>게임 목록</h2>
+    <p>새로운 탈출에 도전하세요.</p>
   </div>
 
-  <input id="gameSearch" type="search" placeholder="게임 검색하기...">
-
-  <div class="filters">
-    <button data-filter="all">전체</button>
-    <button data-filter="popular">인기 게임</button>
-    <button data-filter="new">신작</button>
+  <div class="toolbar">
+    <input class="search" id="gameSearch" type="search"
+      placeholder="게임 검색하기...">
+    <div class="filters">
+      <button class="filter-chip" data-filter="all">전체</button>
+      <button class="filter-chip" data-filter="popular">인기 게임</button>
+      <button class="filter-chip" data-filter="new">신작</button>
+      <button class="filter-chip" data-filter="saved">저장한 게임</button>
+    </div>
   </div>
 
   <div id="gameGrid" class="game-grid"></div>
   <div id="resumeBox"></div>
 </section>
 
-<section id="news" class="section">
-  <p class="eyebrow">LATEST NEWS</p>
-  <h2>신작 소식</h2>
-  <p>새로운 탈출 게임을 계속 만나 보세요.</p>
-  <div class="news-card">
-    <h3>최고용사의 탈출 추가!</h3>
-    <p>새로운 모험이 탈출스튜디오에 찾아왔습니다.</p>
+<section id="news">
+  <div class="section-head">
+    <p class="eyebrow">LATEST NEWS</p>
+    <h2>신작 소식</h2>
+  </div>
+  <div class="news-grid">
+    <div class="news-main">
+      <h3>최고용사의 탈출 추가!</h3>
+      <p>새로운 모험이 탈출스튜디오에 찾아왔습니다.</p>
+    </div>
+    <div class="news-side">
+      <h3>ESCAPE STUDIO</h3>
+      <p>새로운 게임을 기대해 주세요.</p>
+    </div>
   </div>
 </section>
 
-<section id="about" class="section">
-  <p class="eyebrow">ABOUT US</p>
-  <h2>ESCAPE STUDIO</h2>
-  <p>다양한 탈출 게임을 한곳에서 즐기는 공간입니다.</p>
+<section id="about">
+  <div class="about-band">
+    <p class="eyebrow">ABOUT US</p>
+    <h2>ESCAPE STUDIO</h2>
+    <p>다양한 탈출 게임을 즐길 수 있는 공간입니다.</p>
+  </div>
 </section>
+
 </main>
 
-<footer>© 2026 ESCAPE STUDIO</footer>
+<footer class="foot">
+  © 2026 ESCAPE STUDIO
+</footer>
 
 <script src="assets/app.js"></script>
 </body>
