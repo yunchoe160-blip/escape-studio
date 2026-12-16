@@ -23,3 +23,216 @@ section{border-top:1px solid #1b2431}.section-head h2{color:#f2f4f8}
 .detail-panel{border:1px solid #3b475b;background:#141b27}.detail-panel.one{background:linear-gradient(130deg,#1d3c3b,#17212b);color:#f4f7f8}.detail-panel.two{background:linear-gradient(130deg,#312333,#15151f);color:white}.detail-panel.three{background:linear-gradient(130deg,#4a302a,#201923);color:white}.detail-panel.four{background:radial-gradient(ellipse at 70% 80%,#765633 0,#30303b 36%,#121a27 78%);color:white}.detail-copy .kicker,.detail-panel .detail-copy .kicker{color:#c6f36b}.detail-copy p,.detail-panel .detail-copy p{color:#c0cad8}.detail-panel.two .detail-copy p{color:#d2cbd2}.detail-panel .detail-actions a{background:#c6f36b;color:#11170c}.detail-art .number{color:#f5d7a5;text-shadow:0 8px 30px #0009}.meta-box{background:#111722;border-color:#2b3647;color:#f1f3f7}.meta-box span{color:#91a0b5}.detail-note{background:#111722;border:1px solid #2b3647;color:#aab5c4}
 .empty{border-color:#354154;color:#9ca8b8}
 @media(max-width:800px){.hero{padding-top:28px}.hero-art{min-height:270px}}
+
+/* MOBILE DESIGN FIX */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8, 11, 19, .94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 70px;
+}
+
+.brand {
+  color: white;
+  font-weight: 900;
+  text-decoration: none;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.navlinks {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.navlinks a {
+  color: #ddd;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.navlinks a:hover {
+  color: #b7ff59;
+}
+
+.wrap {
+  width: min(1120px, calc(100% - 36px));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero {
+  padding-top: 75px;
+  padding-bottom: 75px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center;
+  gap: 30px;
+}
+
+.hero h1 {
+  line-height: 1.12;
+  letter-spacing: -2px;
+}
+
+.main-button {
+  display: inline-flex;
+  margin-top: 18px;
+  padding: 15px 23px;
+  border-radius: 12px;
+  background: #b7ff59;
+  color: #101510;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.search {
+  width: 100%;
+  min-height: 50px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #394252;
+  background: #151c29;
+  color: white;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.filter-chip {
+  padding: 10px 17px;
+  border-radius: 30px;
+  border: 1px solid #394252;
+  background: #151c29;
+  color: white;
+}
+
+.filter-chip:hover,
+.filter-chip:focus {
+  background: #b7ff59;
+  color: #101510;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.game-card {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.game-visual {
+  min-width: 0;
+}
+
+.card-info {
+  min-width: 0;
+  padding: 17px;
+}
+
+.card-info p {
+  overflow-wrap: anywhere;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+}
+
+.news-main,
+.news-side,
+.about-band {
+  padding: 25px;
+  border-radius: 18px;
+}
+
+section {
+  scroll-margin-top: 85px;
+}
+
+@media (max-width: 650px) {
+  .header .wrap {
+    min-height: 62px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .navlinks {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .navlinks a {
+    font-size: 13px;
+  }
+
+  .hero {
+    padding-top: 55px;
+    padding-bottom: 50px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-art {
+    display: none;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 10vw, 58px);
+  }
+
+  .game-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+}
