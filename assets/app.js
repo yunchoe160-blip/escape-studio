@@ -53,7 +53,18 @@ const GAMES = [
     tone: 'five',
     key: 'hero-escape-save',
     detail: '최고용사가 되어 단서를 찾고 탈출에 도전하세요.',
-    how: '주변을 살펴 단서를 찾고 게임 안내에 따라 진행하세요.'
+    how: '주변을 살펴 단서를 찾으세요.'
+  },
+  {
+    id: 'ability-chess',
+    name: '능력자 체스',
+    file: '능력자%20체스.html',
+    kind: 'STRATEGY · ABILITY CHESS',
+    desc: '기물마다 특별한 능력이 있는 체스! 상대 킹을 잡아 승리하세요.',
+    tone: 'six',
+    key: 'ability-chess-save',
+    detail: '기물마다 능력이 있는 체스입니다. 상대 킹을 잡으면 이깁니다.',
+    how: '기본 이동과 기물 능력을 확인하고 플레이하세요.'
   }
 ];
 
@@ -113,7 +124,7 @@ function renderHome() {
     let items = GAMES.filter(g => {
       const matches = `${g.name} ${g.kind} ${g.desc}`.toLowerCase().includes(q);
       if (filter === 'saved') return saved(g) && matches;
-      if (filter === 'new') return g.id === 'hero-escape' && matches;
+      if (filter === 'new') return g.id === 'ability-chess' && matches;
       return matches;
     });
 
