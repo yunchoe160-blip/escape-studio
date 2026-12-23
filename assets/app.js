@@ -65,6 +65,17 @@ const GAMES = [
     key: 'ability-chess-save',
     detail: '기물마다 능력이 있는 체스입니다. 상대 킹을 잡으면 이깁니다.',
     how: '기본 이동과 기물 능력을 확인하고 플레이하세요.'
+  },
+  {
+    id: 'nurigyeol',
+    name: '누리결',
+    file: '누리결.html',
+    kind: '3D · SANDBOX ADVENTURE',
+    desc: '블록으로 나만의 세계를 만들고 탐험하세요.',
+    tone: 'seven',
+    key: 'nurigyeol-save',
+    detail: '넓은 세계에서 건축하고, 자원을 캐고, 보스와 다른 세계를 탐험하는 샌드박스 게임입니다.',
+    how: '나무를 캐서 도구를 만들고, 건축하고, 보물과 보스를 찾아보세요.'
   }
 ];
 
@@ -124,7 +135,8 @@ function renderHome() {
     let items = GAMES.filter(g => {
       const matches = `${g.name} ${g.kind} ${g.desc}`.toLowerCase().includes(q);
       if (filter === 'saved') return saved(g) && matches;
-      if (filter === 'new') return g.id === 'ability-chess' && matches;
+      if (filter === 'new')
+        return ['ability-chess', 'nurigyeol'].includes(g.id) && matches;
       return matches;
     });
 
